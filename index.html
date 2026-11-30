@@ -1,29 +1,28 @@
-    <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tetris Game</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-    <div class="container">
-        <h1>Tetris</h1>
-
-        <canvas id="tetris"></canvas>
-
-        <div class="sidebar">
-            <div id="score">Score:</div>
-            <div id="high-score">High Score:</div>
-            <canvas id="next-piece"></canvas>
-            <button id="play-button">Play Game</button>
-        </div>
-    </div>
-
+    <main class="container" aria-label="Tetris game">
+        <header class="game-header"><p class="eyebrow">NEON ARCADE</p><h1>Tetris<span>+</span></h1><button id="sound-button" class="sound-button" type="button" aria-pressed="true" aria-label="Turn sound off">Sound: On</button></header>
+        <section class="board-shell" aria-label="Game board"><canvas id="tetris" width="400" height="800" aria-label="Tetris board"></canvas><div class="board-caption"><span>← → Move</span><span>↑ Rotate</span><span>Shift Drop</span></div></section>
+        <aside class="sidebar" aria-label="Game information and controls">
+            <div class="stats">
+                <div class="stat-card"><span>Score</span><strong id="score">0000000</strong></div><div class="stat-card"><span>Best</span><strong id="high-score">0000000</strong></div>
+                <div class="stat-card"><span>Lines</span><strong id="lines">0</strong></div><div class="stat-card"><span>Level</span><strong id="level">1</strong></div>
+            </div>
+            <div class="preview"><span>Next piece</span><canvas id="next-piece" width="160" height="160" aria-label="Next piece preview"></canvas></div>
+            <div class="game-actions"><button id="play-button" type="button">Play Game</button><button id="pause-button" type="button" disabled>Pause</button><button id="restart-button" type="button" disabled>Restart</button></div>
+            <div class="touch-controls" aria-label="Touch controls">
+                <button type="button" data-action="moveLeft" aria-label="Move left">&#9664;</button><button type="button" data-action="rotate" aria-label="Rotate piece">&#8635;</button><button type="button" data-action="moveRight" aria-label="Move right">&#9654;</button><button type="button" data-action="moveDown" aria-label="Move down">&#9660;</button><button type="button" data-action="hardDrop" aria-label="Hard drop">Drop</button>
+            </div>
+            <p id="status" role="status">Press Play Game to start.</p>
+        </aside>
+    </main>
     <script src="./script.js"></script>
-
 </body>
-
 </html>
